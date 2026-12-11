@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.4](https://github.com/OneLiteFeatherNET/Coris/compare/0.7.3...0.7.4) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update dependency net.onelitefeather:mycelium-bom to v1.8.10 ([#104](https://github.com/OneLiteFeatherNET/Coris/issues/104)) ([a909b57](https://github.com/OneLiteFeatherNET/Coris/commit/a909b57f07f075ffee9a8009df6ccc063f474c88))
+* **deps:** update dependency net.onelitefeather:mycelium-bom to v1.8.11 ([#108](https://github.com/OneLiteFeatherNET/Coris/issues/108)) ([1898cd4](https://github.com/OneLiteFeatherNET/Coris/commit/1898cd4045212ccd2fa677e37898d1cc8e1d16c3))
+
 ## [0.7.3](https://github.com/OneLiteFeatherNET/Coris/compare/0.7.2...0.7.3) (2026-10-15)
 
 
