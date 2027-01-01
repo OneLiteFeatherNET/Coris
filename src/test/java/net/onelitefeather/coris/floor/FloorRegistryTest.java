@@ -137,4 +137,45 @@ class FloorRegistryTest {
         assertTrue(found.isPresent());
         assertEquals(shapedFloor, found.get());
     }
+
+    @Test
+    void testGetRoomAtSearchesAllFloorsSharingABoundary() {
+        Vec sharedBoundary = new Vec(2, 5, 2);
+
+        // The registry has no defined iteration order, so several key pairs are needed to cover both orders
+        for (int i = 0; i < 50; i++) {
+            floorRegistry.clear();
+            Floor<Room> lower = new CorisFloor<>(Key.key("coris", "lower_" + i), new CuboidShape(Vec.ZERO, new Vec(5, 5, 5)));
+            CuboidShape upperShape = new CuboidShape(new Vec(0, 5, 0), new Vec(5, 10, 5));
+            Floor<Room> upper = new CorisFloor<>(Key.key("coris", "upper_" + i), upperShape);
+            Room room = new BaseRoom(Key.key("coris", "upper_room"), upperShape);
+            upper.add(room.identifier(), room);
+
+            floorRegistry.add(lower.identifier(), lower);
+            floorRegistry.add(upper.identifier(), upper);
+
+            assertEquals(Optional.of(room), floorRegistry.getRoomAt(sharedBoundary));
+        }
+    }
+
+    @Test
+    void testGetRoomAtFindsRoomInFloorWithoutShape() {
+        Floor<Room> floor = new CorisFloor<>(Key.key("coris", "no_shape_with_room"));
+        Room room = new BaseRoom(Key.key("coris", "room"), new CuboidShape(Vec.ZERO, new Vec(5, 5, 5)));
+        floor.add(room.identifier(), room);
+        floorRegistry.add(floor.identifier(), floor);
+
+        assertEquals(Optional.of(room), floorRegistry.getRoomAt(new Vec(1, 1, 1)));
+        assertTrue(floorRegistry.getRoomAt(new Vec(8, 1, 1)).isEmpty());
+    }
+
+    @Test
+    void testGetRoomAtIgnoresRoomOutsideOfItsFloorShape() {
+        Floor<Room> floor = new CorisFloor<>(Key.key("coris", "small_floor"), new CuboidShape(Vec.ZERO, new Vec(5, 5, 5)));
+        Room room = new BaseRoom(Key.key("coris", "oversized_room"), new CuboidShape(Vec.ZERO, new Vec(10, 5, 10)));
+        floor.add(room.identifier(), room);
+        floorRegistry.add(floor.identifier(), floor);
+
+        assertTrue(floorRegistry.getRoomAt(new Vec(8, 1, 8)).isEmpty());
+    }
 }

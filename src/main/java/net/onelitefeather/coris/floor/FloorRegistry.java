@@ -3,6 +3,7 @@ package net.onelitefeather.coris.floor;
 import net.kyori.adventure.key.Key;
 import net.minestom.server.coordinate.Point;
 import net.onelitefeather.coris.room.Room;
+import net.onelitefeather.coris.shape.Shape;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.UnmodifiableView;
 
@@ -76,15 +77,22 @@ public interface FloorRegistry<T extends Floor<Room>> {
 
     /**
      * Finds the exact room containing the specified coordinate point across all registered floors.
+     * <p>
+     * Floors whose shape doesn't contain the point are skipped. The rooms of a floor without a shape are always checked.
+     * If several rooms contain the point, which one is returned is unspecified.
      *
      * @param point the coordinate point to check
      * @return an Optional containing the room, or empty if not inside any room
      */
     default Optional<Room> getRoomAt(Point point) {
-        return getFloorAt(point).flatMap(floor ->
-                floor.getData().values().stream()
-                        .filter(room -> room.shape().intersect(point))
-                        .findFirst()
-        );
+        for (T floor : getFloors().values()) {
+            Shape floorShape = floor.shape();
+            if (floorShape != null && !floorShape.intersect(point)) continue;
+
+            for (Room room : floor.getData().values()) {
+                if (room.shape().intersect(point)) return Optional.of(room);
+            }
+        }
+        return Optional.empty();
     }
 }
