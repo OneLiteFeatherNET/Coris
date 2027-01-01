@@ -65,39 +65,9 @@ public record CuboidShape(Vec start, Vec end) implements Shape {
      * {@inheritDoc}
      */
     @Override
-    public int compareTo(Shape o) {
-        if (!(o instanceof CuboidShape(Vec start1, Vec end1))) {
-            return -1;
-        }
-        int cmpStart = compareVec(this.start, start1);
-        if (cmpStart != 0) return cmpStart;
-        return compareVec(this.end, end1);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     public boolean intersect(Point position) {
         return position.blockX() >= start.blockX() && position.blockX() <= end.blockX()
                 && position.blockY() >= start.blockY() && position.blockY() <= end.blockY()
                 && position.blockZ() >= start.blockZ() && position.blockZ() <= end.blockZ();
-    }
-
-    /**
-     * Compares two vectors lexicographically.
-     *
-     * @param first  the first vector to compare
-     * @param second the second vector to compare
-     * @return -1 if v1 is less than v2, 0 if they are equal, and 1 if v1 is greater than v2
-     */
-    private int compareVec(Vec first, Vec second) {
-        int cmpX = Double.compare(first.x(), second.x());
-        if (cmpX != 0) return cmpX;
-
-        int cmpY = Double.compare(first.y(), second.y());
-        if (cmpY != 0) return cmpY;
-
-        return Double.compare(first.z(), second.z());
     }
 }

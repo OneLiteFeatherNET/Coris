@@ -28,4 +28,27 @@ public interface Shape extends Comparable<Shape>, Intersect<Point> {
      * @return maximum point
      */
     Point max();
+
+    /**
+     * Compares two shapes by their minimum point and, if those are equal, by their maximum point.
+     * The points are compared lexicographically by x, y and z.
+     *
+     * @param other the shape to compare with
+     * @return a negative value, zero or a positive value if this shape is less than, equal to or greater than the other
+     */
+    @Override
+    default int compareTo(Shape other) {
+        int cmpMin = comparePoints(min(), other.min());
+        return cmpMin != 0 ? cmpMin : comparePoints(max(), other.max());
+    }
+
+    private static int comparePoints(Point first, Point second) {
+        int cmpX = Double.compare(first.x(), second.x());
+        if (cmpX != 0) return cmpX;
+
+        int cmpY = Double.compare(first.y(), second.y());
+        if (cmpY != 0) return cmpY;
+
+        return Double.compare(first.z(), second.z());
+    }
 }
