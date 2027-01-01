@@ -3,6 +3,7 @@ package net.onelitefeather.coris.floor;
 import net.kyori.adventure.key.Key;
 import net.minestom.server.coordinate.Point;
 import net.onelitefeather.coris.room.Room;
+import org.jetbrains.annotations.Unmodifiable;
 import org.jetbrains.annotations.UnmodifiableView;
 
 import java.util.Collections;
@@ -91,10 +92,11 @@ public class CorisFloorRegistry<T extends Floor<Room>> implements FloorRegistry<
      * {@inheritDoc}
      */
     @Override
-    public @UnmodifiableView Map<Key, T> getFloors(Comparator<T> comparator) {
-        return this.floors.entrySet().stream()
+    public @Unmodifiable Map<Key, T> getFloors(Comparator<T> comparator) {
+        Map<Key, T> sortedFloors = this.floors.entrySet().stream()
                 .sorted(Map.Entry.comparingByValue(comparator))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (e1, e2) -> e1, LinkedHashMap::new));
+        return Collections.unmodifiableMap(sortedFloors);
     }
 
     /**
