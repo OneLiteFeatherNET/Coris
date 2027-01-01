@@ -80,6 +80,17 @@ class FloorRegistryTest {
     }
 
     @Test
+    void testSortedFloorsAreUnmodifiable() {
+        Floor<Room> floor = new CorisFloor<>(Key.key("coris", "sorted_floor"));
+        floorRegistry.add(floor.identifier(), floor);
+
+        Map<Key, Floor<Room>> sortedFloors = floorRegistry.getFloors(Comparator.comparing(Floor::identifier));
+
+        assertThrows(UnsupportedOperationException.class, () -> sortedFloors.remove(floor.identifier()));
+        assertEquals(Map.of(floor.identifier(), floor), sortedFloors);
+    }
+
+    @Test
     void testSpatialFloorAndRoomResolution() {
         Key floorKey = Key.key("coris", "ground_floor");
         Floor<Room> floor = new CorisFloor<>(floorKey, new CuboidShape(new Vec(0, 0, 0), new Vec(10, 5, 10)));

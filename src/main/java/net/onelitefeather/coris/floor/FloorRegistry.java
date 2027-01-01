@@ -4,6 +4,7 @@ import net.kyori.adventure.key.Key;
 import net.minestom.server.coordinate.Point;
 import net.onelitefeather.coris.room.Room;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Unmodifiable;
 import org.jetbrains.annotations.UnmodifiableView;
 
 import java.util.Comparator;
@@ -58,12 +59,13 @@ public interface FloorRegistry<T extends Floor<Room>> {
     Map<Key, T> getFloors();
 
     /**
-     * Returns an unmodifiable view of the floors.
+     * Returns an unmodifiable, sorted copy of the floors.
+     * Later changes to the registry are not reflected in the returned map.
      *
      * @param comparator the comparator to sort the floors
-     * @return the floors
+     * @return the sorted floors
      */
-    @UnmodifiableView
+    @Unmodifiable
     Map<Key, T> getFloors(Comparator<T> comparator);
 
     /**
