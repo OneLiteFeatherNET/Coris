@@ -28,11 +28,14 @@ public record PointShape(Vec position) implements Shape {
     }
 
     /**
-     * {@inheritDoc}
+     * Checks if the given point is located in the same block as this shape.
+     *
+     * @param position the position to check
+     * @return true if both points share the same block coordinates, false otherwise
      */
     @Override
     public boolean intersect(Point position) {
-        return this.position.equals(position);
+        return this.position.sameBlock(position);
     }
 
     /**
