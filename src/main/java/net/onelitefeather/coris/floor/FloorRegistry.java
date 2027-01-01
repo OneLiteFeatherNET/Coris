@@ -80,6 +80,8 @@ public interface FloorRegistry<T extends Floor<Room>> {
      * <p>
      * Floors whose shape doesn't contain the point are skipped. The rooms of a floor without a shape are always checked.
      * If several rooms contain the point, which one is returned is unspecified.
+     * <p>
+     * This method doesn't use {@link #getFloorAt(Point)}, so overriding that method has no effect on the room lookup.
      *
      * @param point the coordinate point to check
      * @return an Optional containing the room, or empty if not inside any room
