@@ -64,7 +64,6 @@ class CuboidShapeTest {
         Shape shape2 = new CuboidShape(new Vec(0, 0, 0), new Vec(5, 5, 5));
         Shape shape3 = new CuboidShape(new Vec(1, 1, 1), new Vec(6, 6, 6));
 
-        assertEquals(-1, shape1.compareTo(new PointShape(Vec.ZERO)));
         assertEquals(0, shape1.compareTo(shape2), "Shapes with the same coordinates should be equal");
         assertTrue(shape1.compareTo(shape3) < 0, "Shape with lower coordinates should be less than one with higher coordinates");
     }
@@ -107,5 +106,18 @@ class CuboidShapeTest {
         assertTrue(shape.min().blockX() <= shape.max().blockX());
         assertTrue(shape.min().blockY() <= shape.max().blockY());
         assertTrue(shape.min().blockZ() <= shape.max().blockZ());
+    }
+
+    @Test
+    void testCompareToIsSymmetricAcrossShapeTypes() {
+        Shape cuboid = new CuboidShape(Vec.ZERO, new Vec(5, 5, 5));
+        Shape pointAtMin = new PointShape(Vec.ZERO);
+        Shape pointBehind = new PointShape(new Vec(1, 0, 0));
+
+        assertTrue(cuboid.compareTo(pointAtMin) > 0, "With an equal minimum the larger maximum should be greater");
+        assertTrue(pointAtMin.compareTo(cuboid) < 0, "The reversed comparison must have the opposite sign");
+
+        assertTrue(cuboid.compareTo(pointBehind) < 0, "The lower minimum should be less");
+        assertTrue(pointBehind.compareTo(cuboid) > 0, "The reversed comparison must have the opposite sign");
     }
 }
